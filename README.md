@@ -1,6 +1,6 @@
 # WorldInSights company website
 
-A two-page site for investors and friends: a homepage and an About page. Everything (HTML, CSS, JavaScript and the hand-drawn art) lives in one file, `index.html`. There is no build step and no dependencies beyond Google Fonts.
+A two-page site for investors and friends: a homepage and an About page. Everything (HTML, CSS, JavaScript and the hand-drawn art) lives in one file, `index.html`, except the demo video and its poster image in `media/`. There is no build step and no dependencies beyond Google Fonts.
 
 | Homepage | About |
 | --- | --- |
@@ -26,6 +26,7 @@ Then open `http://localhost:8000` (or your computer's IP address and port 8000 f
   - On load, the letters write themselves in and every window gives a small hop.
   - A hand-drawn cursor then demonstrates one window at a time, about 2.7 s each. It explodes (the headphones show their drivers, wiring, circuit board and battery), recolors, rotates or moves the product, and the window nearest the visitor's pointer goes next.
   - Hovering a window (or tapping it on a phone or tablet, or tabbing to it with the keyboard) lifts the product out into a faint sketch of where it lives, with a little settle physics. The other windows move aside, and the tagline is replaced by that product's shopper question.
+  - Below the tagline, **See it in action**: an 18-second demo video. It plays muted and on a loop while it's on screen, and pauses when scrolled away, so it only downloads for visitors who scroll to it. Two buttons under it pause it and turn the sound on. With reduced motion or Data Saver on, it waits for a tap.
 - **About:** a one-line statement, the team's background, and pencil portraits of the three co-founders with their roles.
 - **Private beta** (the pill at the top right, on both pages): opens a small sign-up card that asks for an email address only. It also opens from a direct link, `worldinsights.ai/#beta`, which is handy for emails and posts. See [Private beta sign-ups](#private-beta-sign-ups) to connect it.
 
@@ -68,6 +69,7 @@ All of these are in `index.html`.
 | Product drawings and their settings | The `shapes` and `env` lists in `PRODUCTS` |
 | Cursor demos | `DEMOS`: each product has two or three short `moves` |
 | Font, color theme, drawing style, title position or text effects | `DEFAULTS` near the top of the script (there's no on-page settings panel; every visitor gets these) |
+| Demo video | Replace `media/worldinsights-demo.mp4` (720 × 900, about 4 MB) and its poster, `media/worldinsights-demo.jpg` (the first frame). Keep the 4:5 shape or change `aspect-ratio` in `.demo-frame`. The heading is `<h2 id="demo-title">`. |
 | Private beta wording | The `<dialog id="beta">` near the end of the HTML |
 | Where sign-ups go | `BETA_ENDPOINT` (see [Private beta sign-ups](#private-beta-sign-ups)) |
 | Turn the shuffle off for everyone | Set `SHUFFLE` to `false` (next to `ORDER`, right after `DEMOS`) |
