@@ -87,6 +87,8 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 
 .placard { position: relative; z-index: 2; padding-block: 4px 56px; display: grid; gap: 14px; justify-items: center; text-align: center; }
 #title { transition: opacity .7s ease; white-space: nowrap; }
+/* the name stays on one line, so on phones it shrinks to the screen's width (Young Serif sets "WorldInSights" about 7.6em wide) */
+#slotBelow #title { font-size: min(clamp(54px, min(9vw, 15vh), 120px), (100vw - 48px) / 8); }
 /* wordmark: "World" a touch darker than "InSights" so the two words read apart */
 #title .w-world { color: color-mix(in oklab, var(--ink) 88%, var(--muted)); }
 #title .w-in { color: color-mix(in oklab, var(--title-accent, #e8a27c) 72%, var(--ink)); }
@@ -138,6 +140,19 @@ h1 { font-family: var(--font-title); font-weight: var(--title-weight, 400); font
 @media (prefers-reduced-motion: reduce) { .founders li { animation: none; } }
 footer { padding-block: 0 24px; font-size: 13px; color: var(--muted); }
 
+/* demo video: under the name and tagline, framed like the windows. Sized so the whole video fits on screen once scrolled to. */
+.demo { display: grid; justify-items: center; gap: 20px; padding-block: 8px 72px; text-align: center; }
+.demo h2 { margin: 0; font-family: var(--font-title); font-weight: var(--title-weight, 400); font-style: var(--title-style, normal); font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: var(--title-track, 0); }
+.demo-frame { position: relative; margin: 0; width: min(420px, 86vw, max(240px, (100svh - 190px) * .8)); aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--paper); box-shadow: 0 24px 48px rgba(var(--shadow), .18), 0 2px 4px rgba(var(--shadow), .06); }
+.demo-frame video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+/* the controls sit under the frame, not on it: the video has its own chat bar and buttons along the bottom */
+.demo-ctl { display: flex; justify-content: center; gap: 10px; margin-top: -4px; }
+.demo-ctl button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in oklab, var(--paper) 60%, transparent); color: var(--ink); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.demo-ctl button:hover { background: var(--paper); border-color: var(--muted); }
+.demo-ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.demo-ctl button[data-on] .off, .demo-ctl button:not([data-on]) .on { display: none; }
+@media (max-height: 520px) { .demo { gap: 12px; padding-bottom: 32px; } }
+
 /* private beta sign-up: a small card over the page, opened from the menu or a link to #beta */
 .beta { box-sizing: border-box; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 16px; background: var(--panel); color: var(--ink); box-shadow: 0 24px 60px rgba(var(--shadow), .28); overflow: auto; }
 .beta::backdrop { background: rgba(42, 41, 38, .32); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
@@ -188,6 +203,24 @@ footer { padding-block: 0 24px; font-size: 13px; color: var(--muted); }
       </div>
     </section>
   </main>
+
+  <section id="demo" class="demo pad" aria-labelledby="demo-title">
+    <h2 id="demo-title">See it in action</h2>
+    <figure class="demo-frame">
+      <video id="demo-video" src="media/worldinsights-demo.mp4" poster="media/worldinsights-demo.jpg" muted loop playsinline preload="metadata"
+        aria-label="Demo: asking for headphones under $100 opens a world of headphones grouped by kind, with picks for running, commuting and every day, then narrows to kids' headphones."></video>
+    </figure>
+    <div class="demo-ctl">
+      <button type="button" id="demo-sound" aria-label="Turn sound on">
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      </button>
+      <button type="button" id="demo-play" aria-label="Play video">
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      </button>
+    </div>
+  </section>
 
   <main id="about-view" class="about pad" hidden>
     <h1>About</h1>
@@ -1022,12 +1055,33 @@ betaForm.addEventListener('submit', async e => {
   }
 });
 
+/* ---------- demo video ----------
+   Plays muted while it's on screen (browsers only start silent video by themselves) and pauses when scrolled away,
+   so the file only downloads for visitors who reach it. A pause the visitor chooses sticks. With reduced motion
+   or Data Saver on, it waits for a tap instead of starting by itself. */
+const demoVid = document.getElementById('demo-video'), demoPlay = document.getElementById('demo-play'), demoSound = document.getElementById('demo-sound');
+let demoHeld = REDUCE || !!navigator.connection?.saveData; /* held: paused by the visitor, or waiting for a first tap */
+function demoSync() {
+  const playing = !demoVid.paused;
+  demoPlay.toggleAttribute('data-on', playing); demoPlay.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+  demoSound.toggleAttribute('data-on', !demoVid.muted); demoSound.setAttribute('aria-label', demoVid.muted ? 'Turn sound on' : 'Mute');
+}
+const demoGo = () => demoVid.play().catch(() => {});
+function demoToggle() { if (demoVid.paused) { demoHeld = false; demoGo(); } else { demoHeld = true; demoVid.pause(); } }
+demoPlay.addEventListener('click', demoToggle);
+demoVid.addEventListener('click', demoToggle);
+demoSound.addEventListener('click', () => { demoVid.muted = !demoVid.muted; if (!demoVid.muted && demoVid.paused) { demoHeld = false; demoGo(); } demoSync(); });
+['play', 'pause', 'volumechange'].forEach(ev => demoVid.addEventListener(ev, demoSync));
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) demoVid.pause(); else if (!demoHeld) demoGo(); }, { threshold: .35 }).observe(demoVid);
+demoSync();
+
 /* ---------- views ---------- */
 let onAbout = false;
 function route() {
   const beta = location.hash === '#beta';
   if (!beta) onAbout = location.hash === '#about'; /* the sign-up opens over whichever page is showing */
-  document.getElementById('home').hidden = onAbout; document.getElementById('about-view').hidden = !onAbout;
+  document.getElementById('home').hidden = onAbout; document.getElementById('demo').hidden = onAbout; document.getElementById('about-view').hidden = !onAbout;
+  if (onAbout) demoVid.pause();
   document.getElementById('nav-about').toggleAttribute('aria-current', onAbout); document.getElementById('nav-home').toggleAttribute('aria-current', !onAbout);
   if (onAbout) document.getElementById('nav-about').setAttribute('aria-current', 'page'); else document.getElementById('nav-home').setAttribute('aria-current', 'page');
   if (beta) { openBeta(); return; }
