@@ -148,7 +148,7 @@ footer { padding-block: 0 24px; font-size: 13px; color: var(--muted); }
 /* the controls sit under the frame, not on it: the video has its own chat bar and buttons along the bottom */
 .demo-ctl { display: flex; justify-content: center; gap: 10px; margin-top: -4px; }
 .demo-ctl button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in oklab, var(--paper) 60%, transparent); color: var(--ink); cursor: pointer; transition: background-color .2s, border-color .2s; }
-.demo-ctl button:hover { background: var(--paper); border-color: var(--muted); }
+@media (hover: hover) { .demo-ctl button:hover { background: var(--paper); border-color: var(--muted); } } /* on touch, iOS keeps :hover after a tap, which made the button look stuck */
 .demo-ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .demo-ctl button[data-on] .off, .demo-ctl button:not([data-on]) .on { display: none; }
 @media (max-height: 520px) { .demo { gap: 12px; padding-bottom: 32px; } }
@@ -1056,7 +1056,7 @@ betaForm.addEventListener('submit', async e => {
 });
 
 /* ---------- demo video ----------
-   Plays muted while it's on screen (browsers only start silent video by themselves) and pauses when scrolled away,
+   Plays muted while at least half of it is on screen (browsers only start silent video by themselves) and pauses when scrolled away,
    so the file only downloads for visitors who reach it. A pause the visitor chooses sticks. With reduced motion
    or Data Saver on, it waits for a tap instead of starting by itself. */
 const demoVid = document.getElementById('demo-video'), demoPlay = document.getElementById('demo-play'), demoSound = document.getElementById('demo-sound');
@@ -1072,7 +1072,8 @@ demoPlay.addEventListener('click', demoToggle);
 demoVid.addEventListener('click', demoToggle);
 demoSound.addEventListener('click', () => { demoVid.muted = !demoVid.muted; if (!demoVid.muted && demoVid.paused) { demoHeld = false; demoGo(); } demoSync(); });
 ['play', 'pause', 'volumechange'].forEach(ev => demoVid.addEventListener(ev, demoSync));
-new IntersectionObserver(([e]) => { if (!e.isIntersecting) demoVid.pause(); else if (!demoHeld) demoGo(); }, { threshold: .35 }).observe(demoVid);
+/* judged by the share in view: some browsers call a video "intersecting" when only a sliver of it shows */
+new IntersectionObserver(([e]) => { if (e.intersectionRatio < .5) demoVid.pause(); else if (!demoHeld) demoGo(); }, { threshold: .5 }).observe(demoVid);
 demoSync();
 
 /* ---------- views ---------- */
