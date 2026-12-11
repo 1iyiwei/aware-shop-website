@@ -120,6 +120,8 @@ h1 { font-family: var(--font-title); font-weight: var(--title-weight, 400); font
 /* about */
 .about { padding-block: 24px 72px; display: grid; gap: 32px; max-width: 1040px; margin-inline: auto; width: 100%; box-sizing: border-box; justify-items: center; text-align: center; }
 .about h1 { font-size: clamp(48px, 7vw, 96px); }
+.about h2, .about p.lead { margin: 0; }
+.about h2 + p.lead { margin-top: -24px; }
 .about .lead { font-size: clamp(17px, 1.6vw, 21px); max-width: 40em; width: 100%; margin: 0; text-wrap: balance; }
 .about .lead span { display: block; color: var(--muted); }
 .founders { display: grid; grid-template-columns: repeat(3, minmax(0, min(220px, 34vh))); justify-content: center; gap: clamp(14px, 4vw, 56px); margin: 16px 0 0; padding: 0; list-style: none; width: 100%; }
@@ -198,7 +200,7 @@ footer { padding-block: 0 24px; font-size: 13px; color: var(--muted); }
     <section class="placard pad" id="placard">
       <div id="slotBelow"><h1 id="title" aria-label="WorldInSights">WorldInSights</h1></div>
       <div class="lines">
-        <p id="line">Every shopping question deserves a world of insight. We turn products into living worlds that shoppers can explore and understand, while remembering their history and context to deliver tailored recommendations.</p>
+        <p id="line">Every shopping question deserves a world of insight. We turn products into interactive experiences shoppers can explore, and learn from how they explore to show them what fits.</p>
         <p id="echo" class="echo" aria-live="polite"></p>
       </div>
     </section>
@@ -224,7 +226,16 @@ footer { padding-block: 0 24px; font-size: 13px; color: var(--muted); }
 
   <main id="about-view" class="about pad" hidden>
     <h1>About</h1>
-    <p class="lead">We build technology that understands people's contexts and intentions, adapting to how they think and behave — starting with shopping. Our founding team brings experience from Adobe, Autodesk, Microsoft, NVIDIA, and UC San Diego.</p>
+
+    <h2>Our approach</h2>
+     <p class="lead">
+      People show what they want through what they do, not just what they say. We build interfaces and models that read that intent and adapt to it, starting with shopping, where intent is frequent and measurable.
+    </p>
+
+    <h2>Our team</h2>
+    <p class="lead">
+      Our founding team has spent decades on graphics, interaction, and AI research and products at Adobe, Autodesk, Microsoft, NVIDIA, and UC San Diego.
+    </p>
     <ul class="founders" id="founders"></ul>
   </main>
 
