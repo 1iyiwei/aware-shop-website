@@ -1,0 +1,19 @@
+/* Support, privacy and terms: plain reading pages in the homepage's colors and fonts (index.html). */
+:root { --ink: #2a2926; --muted: #5f5b55; --line: rgba(42, 41, 38, .16); color-scheme: light; }
+body { margin: 0; background: linear-gradient(#ebe9e4, #dcd9d1) fixed; background-color: #dcd9d1; color: var(--ink); font: 17px/1.6 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+nav, main, footer { max-width: 680px; margin-inline: auto; padding-inline: 24px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 24px; font-size: 14px; font-weight: 500; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:first-child { margin-right: auto; color: var(--ink); }
+nav a:hover, nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+main { padding-block: 24px 48px; overflow-wrap: break-word; }
+h1, h2 { font-family: "Young Serif", serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(36px, 7vw, 52px); margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 40px 0 8px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 8px; }
+.date { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+footer { border-top: 1px solid var(--line); padding-block: 20px 32px; font-size: 13px; color: var(--muted); }
