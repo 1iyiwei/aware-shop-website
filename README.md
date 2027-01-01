@@ -28,6 +28,7 @@ Then open `http://localhost:8000` (or your computer's IP address and port 8000 f
   - Hovering a window (or tapping it on a phone or tablet, or tabbing to it with the keyboard) lifts the product out into a faint sketch of where it lives, with a little settle physics. The other windows move aside, and the tagline is replaced by that product's shopper question.
   - Below the tagline, **See it in action**: an 18-second demo video. It plays muted and on a loop while it's on screen, and pauses when scrolled away, so it only downloads for visitors who scroll to it. Two buttons under it pause it and turn the sound on. With reduced motion or Data Saver on, it waits for a tap.
 - **About:** a one-line statement, the team's background, and pencil portraits of the three co-founders with their roles.
+- **Support, Privacy and Terms** (linked in the footer): `support.html`, `privacy.html` and `terms.html`, styled by `pages.css`. ChatGPT's plugin directory links to them as `worldinsights.ai/support`, `/privacy` and `/terms`, so keep those names. Update the privacy policy, and its date, before the plugin or site starts to collect, keep or share anything new.
 - **Private beta** (the pill at the top right, on both pages): opens a small sign-up card that asks for an email address only. It also opens from a direct link, `worldinsights.ai/#beta`, which is handy for emails and posts. See [Private beta sign-ups](#private-beta-sign-ups) to connect it.
 
 ## Private beta sign-ups
